@@ -1,0 +1,49 @@
+# A test build on the pruebas branch: the one-file installer in pruebas/ (no tag, no release, nothing The Firmware Hub
+# reads). Releases stay as they are: VERSION on main -> tag.yml -> release.yml (the hub's signed build).
+name: pruebas
+on:
+  push:
+    branches: [pruebas]
+    paths-ignore: ['pruebas/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: pruebas, cancel-in-progress: false }
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tools (Pillow, fontTools; the JieLi toolchain)
+        run: |
+          pip install Pillow fonttools
+          sh tools/get_toolchain.sh "$HOME/.jieli"
+      - name: Three files of the JieLi AC79 SDK (Apache-2.0)
+        run: |
+          set -e
+          for url in https://github.com/Jieli-Tech/fw-AC79_AIoT_SDK.git https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git; do
+            rm -rf "$HOME/sdk"
+            if git clone --depth 1 --filter=blob:none --sparse --branch AC79NN_SDK_V1.2.1_2023-12-13 "$url" "$HOME/sdk"; then
+              git -C "$HOME/sdk" sparse-checkout set cpu/wl82/tools && break
+            fi
+          done
+      - name: Build
+        run: |
+          export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/sdk"
+          V=$(cat VERSION)
+          ./build.sh --release "$V" --identity FM-1_962002
+          cp build/felucca-$V.fwsc build/felucca.fwsc
+      - name: Host tests
+        run: sh tests/run_tests.sh
+      - name: "A test build on the pruebas branch (pruebas/ - no release, the Firmware Hub does not see it)"
+        run: |
+          V=$(cat VERSION)
+          mkdir -p pruebas
+          python3 tools/pulsar/make_installer.py build/felucca-$V.fwsc "$V" FM-1_962002 pruebas/PULSAR-FM1-Installer-PRUEBA.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add pruebas
+          git commit -m "PULSAR-FM1: test installer $V (pruebas, built by CI)" || exit 0
+          git push origin HEAD:pruebas || (git pull --rebase --autostash origin pruebas && git push origin HEAD:pruebas)
