@@ -1,9 +1,11 @@
 # The Firmware Hub's shared workflow (zvenson/fm1-build@v1): GitHub builds the package from this tag's source, tests it,
-# signs it and publishes the release ("Built from source on GitHub"). Release: git tag v1.8.2-pz2 && git push origin v1.8.2-pz2
+# signs it and publishes the release ("Built from source on GitHub"). Release: push a tag v*, or change VERSION on main
+# (tag.yml makes the tag and starts this workflow on it).
 name: release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 jobs:
   build:
     uses: zvenson/fm1-build/.github/workflows/build.yml@v1

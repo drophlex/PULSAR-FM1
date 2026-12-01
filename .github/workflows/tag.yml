@@ -1,0 +1,24 @@
+# A release from main: change VERSION (e.g. 1.8.2-pz3) and push. This makes the tag v<VERSION> on that commit and starts
+# release.yml on the tag (a tag pushed with the workflow's own token starts no workflow by itself; a dispatch does).
+name: tag
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag v<VERSION> and release it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="v$(tr -d ' \n\r' < VERSION)"
+          if git ls-remote --exit-code --tags origin "refs/tags/$v" >/dev/null; then echo "$v exists"; exit 0; fi
+          git tag "$v" "$GITHUB_SHA"
+          git push origin "$v"
+          gh workflow run release.yml --ref "$v"
