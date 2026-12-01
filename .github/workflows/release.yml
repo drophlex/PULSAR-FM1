@@ -1,0 +1,17 @@
+# The Firmware Hub's shared workflow (zvenson/fm1-build@v1): GitHub builds the package from this tag's source, tests it,
+# signs it and publishes the release ("Built from source on GitHub"). Release: git tag v1.8.2-pz2 && git push origin v1.8.2-pz2
+name: release
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v1
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      build: python3 -m pip install -q fonttools && ./build.sh --release "${GITHUB_REF_NAME#v}" --identity FM-1_962002 && cp build/felucca-*.fwsc build/PULSAR-FM1.fwsc && cp build/PULSAR-FM1.fwsc build/felucca.fwsc
+      packages: build/PULSAR-FM1.fwsc
+      test: sh tests/run_tests.sh

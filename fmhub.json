@@ -1,0 +1,14 @@
+{
+  "what": "A drum machine for broken beats: real CC0 breaks, chopped and pitched to the tempo, two drum kits, 19 styles and 18 scenes from PULSAR's own generator, scenes A-D on the bar, an AUTO arrangement, 11 one-key tricks you can record, memory slots A-D, MIDI out and USB clock.",
+  "author": "Polaris Sound Lab",
+  "kinds": [
+    "drums"
+  ],
+  "video": "https://drophlex.github.io/PULSAR/firmware/pulsar-fm1-demo.mp4",
+  "play": "https://drophlex.github.io/PULSAR/",
+  "editor": "https://drophlex.github.io/PULSAR/firmware/editor.html",
+  "cheat": "https://drophlex.github.io/PULSAR/firmware/cheatsheet.html",
+  "image": "docs/images/fmhub-card.png",
+  "color": "#46E0FF",
+  "sounds": "CC0: three breaks recorded in PULSAR with Karoryfer Gogodze Phu Vol II (CC0), SM Drums (public domain) and Big Rusty Drums (CC0), assets/breaks-cc0; VSCO-2 and VCSL samples kept from Felucca. own: the drum kits are synthesized and the FM voice bank is Polaris Sound Lab's"
+}
