@@ -16,6 +16,10 @@ Dark Funk Durcal design · built at <b>Polaris Sound Lab</b> · Mérida, Yucatá
 
 PULSAR is also a web app and a VST3 / AU plug-in: [drophlex/PULSAR](https://github.com/drophlex/PULSAR). This repository is its FM-1 firmware, as The Firmware Hub lists it.
 
+> **★ Like it? Rate it on [The Firmware Hub](https://thefirmwarehub.com/firmware/pulsar/)** – one click, and it helps other FM-1 players find it. Its native Vibe is in the **VIBE Box Challenge**: [vote 19–26 December](https://thefirmwarehub.com/lab/#contest).
+>
+> **★ ¿Te gusta? Califícalo en [The Firmware Hub](https://thefirmwarehub.com/firmware/pulsar/)** – un clic, y ayuda a que otros lo encuentren. Su versión Vibe participa en el **VIBE Box Challenge**: [vota del 19 al 26 de diciembre](https://thefirmwarehub.com/lab/#contest).
+
 ## What it does
 
 - **The web version's patterns, hit for hit**: 13 styles, the 6 families and the 18 scenes of the Polaris community, 6 patterns each. **OCT+** GENERATE · **OCT−** VARY · **SAVE** UNDO.
